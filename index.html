@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premium Solar | Solar, battery, HVAC and the AI Node</title>
+<meta name="description" content="Premium Solar: Qcells panels, Tesla Powerwall and Enphase batteries, HVAC and the AI Node program. Design your system on your own roof and get a free proposal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap">
+<style>
+/* VOICE: confident, modern, premium; dark night palette in the spirit of Powur's site.
+   IDEA: a home at dusk making its own power; the page glows like a lit house at night.
+   PICTURE: illustrated modern home with panels, battery and mini-split; a live roof designer.
+   COLOUR and TYPE: night #0A0F1A, deep panels, blue gradient for emphasis, orange action. Poppins headings, Barlow body.
+   LAYOUT: full-width dark bands, 1180px content, one column under 760px. */
+:root{color-scheme:dark;--bg:#0A0F1A;--bg2:#0F1727;--card:#141F33;--line:#3A4A68;--ink:#F3F6FA;--muted:#A3B1C6;--b1:#2F6FED;--b2:#5BC0EB;--orange:#B4561A;
+--cell:#0A0F1A;--cell2:#0F1727;--grid:#24324D;--silver:#A3B1C6;--noon:#F3F6FA;--mist:#0F1727;--sun:#B4561A}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body{font:18px/1.6 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--b2);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2{font-family:Poppins,system-ui,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:24ch}
+h3{font-family:Poppins,system-ui,sans-serif;font-size:1.12rem;font-weight:700}
+.g{background:linear-gradient(90deg,var(--b1),var(--b2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{margin-top:12px;color:var(--muted);max-width:62ch}
+section{padding:clamp(56px,8vw,100px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;text-decoration:none;font-family:Poppins,system-ui,sans-serif;font-weight:600;font-size:1rem;padding:12px 24px;border-radius:999px;border:2px solid transparent;cursor:pointer}
+.sun{background:var(--orange);color:#fff}.sun:hover{filter:brightness(1.08)}
+.line{border-color:var(--line);color:var(--ink)}.line:hover{border-color:var(--b2)}
+.zip{display:flex;max-width:440px;background:#fff;border-radius:999px;padding:5px;margin-top:28px}
+.zip input{flex:1;border:0;background:transparent;font:500 17px Barlow,sans-serif;padding:0 18px;color:#0A0F1A;min-width:0}
+.zip input:focus{outline:none}.zip:focus-within{outline:3px solid var(--b2)}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(10,15,26,.92);backdrop-filter:blur(8px);color:var(--noon);border-bottom:1px solid var(--grid)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-family:Poppins,sans-serif;font-weight:700;font-size:1.2rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{width:30px;height:30px}.brand svg circle{fill:#5BC0EB}.brand svg g{stroke:#5BC0EB}
+nav{display:flex;gap:20px;align-items:center}
+nav a{text-decoration:none;font-size:.95rem;color:var(--silver)}nav a:hover{color:var(--noon)}
+nav .btn{min-height:40px;padding:8px 16px;color:#fff}
+@media (max-width:860px){nav a:not(.btn){display:none}}@media (max-width:400px){.brand{font-size:1rem}nav .btn{padding:8px 12px;font-size:.9rem}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#F2B705"/><g stroke="#F2B705" stroke-width="2.4" stroke-linecap="round"><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6 6l3 3M23 23l3 3M26 6l-3 3M9 23l-3 3"/></g></svg>Premium Solar</a>
+    <nav aria-label="Main">
+      <a href="#design">Design my system</a><a href="#products">Products</a><a href="#hvac">HVAC</a><a href="#node">AI Node</a><a href="#pay">Ways to pay</a>
+      <a class="btn sun" href="tel:+18333423750">(833) 342-3750</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<style>
+.hero{background:var(--cell);color:var(--noon);padding:clamp(40px,6vw,72px) 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:end}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem)}
+.hero p{margin-top:20px;font-size:1.2rem;color:var(--muted);max-width:38ch}
+.hero{background:radial-gradient(ellipse at 70% 30%,#16264A 0%,var(--bg) 60%)!important}
+.hero .ctas{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.hero small{display:block;margin:18px 0 clamp(32px,5vw,64px);color:var(--silver);font-size:.9rem}
+.scene{display:block;width:100%;height:auto}
+.trust{background:var(--bg2);color:var(--muted);font-size:.95rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px 32px;padding:18px 0}
+.trust b{color:var(--noon)}
+</style>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">Your roof can cut <span class="g">your bills.</span></h1>
+      <p>Qcells panels, premium batteries and $0-down options. Enter your zip and bill, and see the panels on your own roof with honest numbers in two minutes.</p>
+      <form class="zip" id="zipform" onsubmit="return false"><input id="zip" inputmode="numeric" maxlength="5" placeholder="Enter your zip code" aria-label="Zip code"><button class="btn sun" type="submit">See my savings</button></form>
+      <div class="ctas"><a class="btn line" href="#design">Design my system</a><a class="btn line" href="tel:+18333423750">(833) 342-3750</a></div>
+      <small>No door knocking and no robocalls. Homeowners get a $25 gift card after a completed quote (one per household).</small>
+    </div>
+    <svg class="scene" viewBox="0 0 640 420" role="img" aria-label="Illustration of a desert home with solar panels on the roof, a wall battery and a mini-split AC unit">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1830"/><stop offset="1" stop-color="#3B3F6B"/></linearGradient>
+        <linearGradient id="pv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E3A5C"/><stop offset="1" stop-color="#0E1B2B"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4458"/><stop offset="1" stop-color="#262E3E"/></linearGradient>
+        <pattern id="cells" width="22" height="34" patternUnits="userSpaceOnUse"><rect width="22" height="34" fill="url(#pv)"/><path d="M0 0H22M0 0V34" stroke="#7FA3C8" stroke-width="1" opacity=".55"/></pattern>
+      </defs>
+      <rect width="640" height="420" fill="url(#sky)"/>
+      <circle cx="540" cy="250" r="40" fill="#E0793A"/><circle cx="540" cy="250" r="80" fill="#E0793A" opacity=".16"/><circle cx="90" cy="60" r="2" fill="#fff"/><circle cx="180" cy="40" r="1.5" fill="#fff"/><circle cx="380" cy="70" r="1.5" fill="#fff"/><circle cx="460" cy="30" r="2" fill="#fff"/>
+      <path d="M0 300 L90 236 L160 268 L250 206 L340 262 L430 220 L520 270 L640 228 V420 H0Z" fill="#1C2A44"/>
+      <path d="M0 330 L120 300 L240 318 L380 292 L520 314 L640 298 V420 H0Z" fill="#5B4A3A"/>
+      <rect x="0" y="372" width="640" height="48" fill="#4A3C2F"/>
+      <!-- saguaro -->
+      <g fill="#4E7A4A"><rect x="586" y="268" width="14" height="108" rx="7"/><rect x="566" y="300" width="10" height="40" rx="5"/><rect x="566" y="330" width="24" height="10" rx="5"/><rect x="608" y="288" width="10" height="36" rx="5"/><rect x="598" y="314" width="20" height="10" rx="5"/></g>
+      <!-- house -->
+      <rect x="128" y="250" width="352" height="126" fill="url(#wall)"/>
+      <rect x="128" y="250" width="352" height="10" fill="#000" opacity=".08"/>
+      <path d="M104 254 L300 150 L504 254 Z" fill="#2A2F3A"/>
+      <path d="M104 254 L300 150 L504 254" fill="none" stroke="#1A1E27" stroke-width="6" stroke-linejoin="round"/>
+      <!-- panels on roof face -->
+      <g transform="translate(300 150)">
+        <path d="M-150 88 L0 8 L150 88 Z" fill="url(#cells)" transform="translate(0 4) scale(.82)"/>
+        <path d="M-123 76 L0 10.5 L123 76 Z" fill="none" stroke="#C7D0DA" stroke-width="2" transform="translate(0 4)"/>
+      </g>
+      <rect x="276" y="300" width="58" height="76" fill="#5A3B2A"/><circle cx="324" cy="340" r="3" fill="#F7C56B"/>
+      <rect x="168" y="286" width="70" height="52" fill="#F7C56B" stroke="#1C2433" stroke-width="4"/><rect x="150" y="320" width="106" height="60" fill="#F7C56B" opacity=".12"/>
+      <rect x="374" y="286" width="70" height="52" fill="#F7C56B" stroke="#1C2433" stroke-width="4"/>
+      <!-- battery -->
+      <g transform="translate(452 300)"><rect width="22" height="54" rx="4" fill="#F7F8FA" stroke="#C7D0DA"/><rect x="8" y="10" width="6" height="18" rx="2" fill="#4E7A4A"/></g>
+      <!-- mini split outdoor unit -->
+      <g transform="translate(494 334)"><rect width="56" height="40" rx="3" fill="#E9EDF1" stroke="#AEB9C5"/><circle cx="20" cy="20" r="13" fill="none" stroke="#AEB9C5" stroke-width="2"/><path d="M20 9v22M9 20h22" stroke="#AEB9C5" stroke-width="2"/></g>
+      <path d="M474 330 H494" stroke="#AEB9C5" stroke-width="3"/>
+    </svg>
+  </div>
+  <div class="trust"><div class="wrap"><ul>
+    <li><b>35,000+</b> homes powered on the Powur network</li><li><b>Qcells</b> panels with U.S. factories in Georgia</li><li><b>Axia by Qcells</b> installation</li><li><b>$0 down</b> lease and PPA options</li>
+  </ul></div></div>
+</section>
+
+<style>
+.designer{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dz{margin-top:36px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:900px){.dz{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.panel label{display:grid;gap:6px;font-weight:600;font-size:.95rem;margin-bottom:16px}
+.panel input,.panel select{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--ink);min-height:46px}
+.panel input[type=range]{padding:0;border:0;accent-color:var(--b2);min-height:32px}
+.check{display:flex!important;grid-template-columns:none;align-items:center;gap:10px;font-weight:500!important}
+.check input{width:20px;height:20px;min-height:0;accent-color:var(--orange)}
+.hint{font-size:.85rem;color:var(--muted);font-weight:400}
+.roofbox{background:var(--cell);border-radius:10px;overflow:hidden;position:relative}
+.roofbox svg{display:block;width:100%;height:auto;touch-action:pan-y}#arr{touch-action:none}
+.rooftools{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;padding:14px 18px;background:var(--cell2);color:var(--silver);font-size:.9rem}
+.rooftools label{display:flex;align-items:center;gap:8px}
+.rooftools input[type=range]{accent-color:var(--sun);width:120px}
+.upl{position:relative;overflow:hidden;color:var(--noon);border:1.5px solid var(--grid);border-radius:6px;padding:8px 12px;cursor:pointer}
+.upl input{position:absolute;inset:0;opacity:0;cursor:pointer}.upl:focus-within{outline:3px solid var(--b2)}
+.result{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.result h3{background:linear-gradient(90deg,var(--b1),#1d3f8a);color:var(--noon);padding:16px 22px;font-size:1.05rem}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.figs div{padding:18px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figs b{display:block;font-family:Poppins,sans-serif;font-size:clamp(1.5rem,3vw,2rem);line-height:1.1;white-space:nowrap}
+.figs span{font-size:.88rem;color:var(--muted)}
+.compare{padding:20px 22px;display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:.95rem}
+@media (max-width:520px){.bar{grid-template-columns:96px minmax(0,1fr) 78px;font-size:.85rem}}
+.bar i{display:block;height:22px;border-radius:4px;background:var(--silver)}
+.bar.s i{background:linear-gradient(90deg,var(--b1),var(--b2))}
+.bar em{font-style:normal;font-weight:700;text-align:right;white-space:nowrap}
+.fine{padding:0 22px 20px;font-size:.82rem;color:var(--muted)}
+.result .btn{margin:0 22px 22px}
+</style>
+<section class="designer" id="design" aria-labelledby="design-h">
+  <div class="wrap">
+    <h2 id="design-h">Design your system on your own roof</h2>
+    <p class="intro">Enter your bill and we size the system and lay the panels out. Upload a photo or satellite screenshot of your roof, then drag the panels into place.</p>
+    <div class="dz">
+      <form class="panel" id="calc" onsubmit="return false">
+        <label>Average monthly electric bill ($) <input id="bill" type="number" inputmode="decimal" min="30" max="2000" value="200"><span class="hint">Use your 12-month average, not just a summer bill.</span></label>
+        <label>Your electric rate (per kWh) <input id="rate" type="number" inputmode="decimal" step="0.01" min="0.05" max="0.8" value="0.16"><span class="hint">It's on your bill. We fill in a typical rate for your state.</span></label>
+        <label>State <select id="state">
+          <option value="1750" data-r="0.15">Arizona</option><option value="1600" data-r="0.34">California</option><option value="1550" data-r="0.15">Colorado</option><option value="1200" data-r="0.30">Connecticut</option><option value="1450" data-r="0.15">Florida</option><option value="1500" data-r="0.42">Hawaii</option><option value="1550" data-r="0.27">Puerto Rico</option><option value="1500" data-r="0.15">Texas</option><option value="1400" data-r="0.17">Other</option></select></label>
+        <label>Main roof direction <select id="dir">
+          <option value="south">South</option><option value="flat">Flat</option><option value="westeast">West or east</option></select></label>
+        <label class="check"><input id="batt" type="checkbox"> Add battery backup (recommended in California)</label>
+        <label class="check"><input id="ac" type="checkbox"> Add 2-ton solar-ready mini-split (from $2,500, equipment)</label>
+      </form>
+      <div>
+        <div class="roofbox">
+          <svg id="roof" viewBox="0 0 800 480" role="img" aria-label="Your roof with the proposed solar panels laid out">
+            <defs><pattern id="pcell" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#14304F"/><path d="M0 0H8M0 0V8" stroke="#6E93BA" stroke-width=".6"/></pattern></defs>
+            <g id="bg">
+              <rect width="800" height="480" fill="#2B4561"/>
+              <path d="M90 70 H710 V410 H90Z" fill="#8C5A3C"/><path d="M90 240 H710" stroke="#6E4630" stroke-width="6"/>
+              <path d="M90 70 H710 V410 H90Z" fill="none" stroke="#6E4630" stroke-width="6"/>
+            </g>
+            <image id="photo" x="0" y="0" width="800" height="480" preserveAspectRatio="xMidYMid slice" href="" style="display:none"/>
+            <g id="arr" style="cursor:grab" tabindex="0" role="group" aria-label="Solar panel layout. Use arrow keys to move."></g>
+          </svg>
+          <div class="rooftools">
+            <label class="upl">Upload roof photo<input id="roofimg" type="file" accept="image/*" aria-label="Upload a photo of your roof"></label>
+            <label>Rotate <input id="rot" type="range" min="-60" max="60" value="0"></label>
+            <label>Size <input id="scl" type="range" min="40" max="180" value="100"></label>
+            <span>Drag the panels, or use the arrow keys after tapping them.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result">
+      <h3>Your sample proposal</h3>
+      <div class="figs">
+        <div><b id="fKw">0 kW</b><span>system size</span></div>
+        <div><b id="fPan">0</b><span>Qcells panels (410 W)</span></div>
+        <div><b id="fKwh">0</b><span>kWh per year, estimated</span></div>
+        <div><b id="fOff">100%</b><span>of your usage covered</span></div>
+      </div>
+      <div class="compare">
+        <div class="bar"><span>Utility bill now</span><i id="bU"></i><em id="vU">$0</em></div>
+        <div class="bar s"><span>Lease or PPA</span><i id="bL"></i><em id="vL">$0</em></div>
+        <div class="bar s"><span>25-year loan</span><i id="bN"></i><em id="vN">$0</em></div>
+        <div class="bar"><span>Utility bill in year 10</span><i id="bY"></i><em id="vY">$0</em></div>
+        <p id="verdict" style="font-weight:600;margin-top:4px"></p>
+      </div>
+      <p class="fine" id="fine"></p>
+      <a class="btn sun" href="#quote" id="toQuote">Get my exact proposal</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;margin-top:36px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+@media (max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--b1),var(--b2));font:700 1rem Poppins,sans-serif;margin-bottom:14px}
+.steps p{margin-top:6px;color:var(--muted);font-size:.97rem}
+</style>
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">From your bill to power in five steps</h2>
+    <ol class="steps">
+      <li><h3>Send your bill</h3><p>A photo of a recent electric bill shows us your usage.</p></li>
+      <li><h3>See your design</h3><p>Panels laid out on your roof, sized to your bill.</p></li>
+      <li><h3>Pick your plan</h3><p>Lease, PPA, loan or cash, side by side.</p></li>
+      <li><h3>Sign online</h3><p>E-sign from your phone. No pressure, no door knocks.</p></li>
+      <li><h3>Go live</h3><p>A licensed local installer handles permits and install.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.cards{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+.prod{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.prod svg{display:block;width:100%;height:auto;background:radial-gradient(circle at 50% 60%,#1B2A48,#0F1727)}
+.prod div{padding:18px 20px 22px}
+.prod p{margin-top:6px;color:var(--muted);font-size:.97rem}
+.prod .price{margin-top:10px;font-weight:700;color:var(--ink)}
+</style>
+<section id="products" aria-labelledby="prod-h">
+  <div class="wrap">
+    <h2 id="prod-h">Equipment backed by warranties of up to 25 years</h2>
+    <p class="intro">Every system is designed around your bill and roof. Final equipment depends on your installer and location.</p>
+    <div class="cards">
+      <article class="prod">
+        <svg viewBox="0 0 300 170" aria-hidden="true"><rect x="70" y="26" width="160" height="118" rx="4" fill="#14304F"/><g stroke="#6E93BA" stroke-width="1.2"><path d="M70 55h160M70 85h160M70 115h160M110 26v118M150 26v118M190 26v118"/></g><rect x="70" y="26" width="160" height="118" rx="4" fill="none" stroke="#C7D0DA" stroke-width="4"/><circle cx="252" cy="30" r="14" fill="#F2B705"/></svg>
+        <div><h3>Qcells solar panels</h3><p>Panels from Qcells, which makes panels in Georgia, installed by Axia by Qcells or a licensed Powur partner.</p><p class="price">Priced in your proposal</p></div>
+      </article>
+      <article class="prod">
+        <svg viewBox="0 0 300 170" aria-hidden="true"><rect x="112" y="20" width="76" height="132" rx="10" fill="#F7F8FA" stroke="#AEB9C5" stroke-width="2"/><rect x="140" y="44" width="20" height="54" rx="4" fill="#C7D0DA"/><rect x="140" y="70" width="20" height="28" rx="4" fill="#4E7A4A"/><path d="M150 112l-8 14h7l-3 12 10-16h-7l4-10z" fill="#F2B705"/></svg>
+        <div><h3>Battery backup</h3><p>Qcells, Tesla Powerwall, Enphase IQ Battery 5P or FranklinWH. Power through outages and skip peak rates.</p><p class="price">Priced in your proposal</p></div>
+      </article>
+      <article class="prod">
+        <svg viewBox="0 0 300 170" aria-hidden="true"><rect x="70" y="30" width="160" height="110" rx="6" fill="#20364F"/><g fill="#C7D0DA"><rect x="86" y="46" width="128" height="10" rx="2"/><rect x="86" y="64" width="128" height="10" rx="2"/><rect x="86" y="82" width="92" height="10" rx="2"/><rect x="86" y="100" width="110" height="10" rx="2"/></g><circle cx="204" cy="122" r="8" fill="#F2B705"/></svg>
+        <div><h3>SPAN smart panel</h3><p>Choose which circuits stay on in an outage, so your battery lasts longer.</p><p class="price">Priced in your proposal</p></div>
+      </article>
+      <article class="prod">
+        <svg viewBox="0 0 300 170" aria-hidden="true"><rect x="60" y="40" width="180" height="46" rx="10" fill="#F7F8FA" stroke="#AEB9C5" stroke-width="2"/><path d="M78 74h144" stroke="#AEB9C5" stroke-width="3"/><g stroke="#7FA3C8" stroke-width="3" stroke-linecap="round" fill="none"><path d="M100 100q8 10 0 22M150 100q8 10 0 22M200 100q8 10 0 22"/></g></svg>
+        <div><h3>Solar-ready mini-split</h3><p>2-ton, 2-head heat pump for a garage, casita or whole rooms. Runs on solar power.</p><p class="price">Equipment from $2,500</p></div>
+      </article>
+      <article class="prod">
+        <svg viewBox="0 0 300 170" aria-hidden="true"><rect x="122" y="22" width="56" height="96" rx="8" fill="#F7F8FA" stroke="#AEB9C5" stroke-width="2"/><rect x="134" y="36" width="32" height="20" rx="3" fill="#20364F"/><path d="M150 118 C150 140 190 140 196 150" stroke="#16263A" stroke-width="5" fill="none"/><path d="M146 66l-8 14h7l-3 12 10-16h-7l4-10z" fill="#F2B705"/></svg>
+        <div><h3>EV charger</h3><p>Charge your car from your own panels instead of the grid.</p><p class="price">Priced in your proposal</p></div>
+      </article>
+      <article class="prod">
+        <svg viewBox="0 0 300 170" aria-hidden="true"><rect x="96" y="34" width="108" height="102" rx="8" fill="#16263A"/><g fill="#F2B705"><rect x="112" y="50" width="20" height="20" rx="3"/><rect x="140" y="50" width="20" height="20" rx="3" opacity=".6"/><rect x="168" y="50" width="20" height="20" rx="3" opacity=".35"/><rect x="112" y="78" width="20" height="20" rx="3" opacity=".6"/><rect x="140" y="78" width="20" height="20" rx="3"/><rect x="168" y="78" width="20" height="20" rx="3" opacity=".6"/></g><path d="M112 114h76" stroke="#3A5573" stroke-width="4"/></svg>
+        <div><h3>AI compute node</h3><p>Host a Vendor&reg; compute node at home and earn monthly payments under Vendor's contract. <a href="#node">How it works</a></p><p class="price">$0 down</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.split svg{width:100%;height:auto;border-radius:10px}
+.ticks{list-style:none;margin-top:20px;display:grid;gap:10px}
+.ticks li{padding-left:28px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:3px solid var(--b2);border-bottom:3px solid var(--b2);transform:rotate(-45deg)}
+.dark{background:var(--bg2);color:var(--ink)}.dark .intro{color:var(--silver)}
+</style>
+<section id="hvac" aria-labelledby="hvac-h">
+  <div class="wrap split">
+    <svg viewBox="0 0 520 340" role="img" aria-label="Illustration of an indoor mini-split head cooling a living room">
+      <rect width="520" height="340" fill="#EEF2F6"/><rect x="0" y="270" width="520" height="70" fill="#D9DFE6"/>
+      <rect x="150" y="56" width="220" height="56" rx="12" fill="#fff" stroke="#AEB9C5" stroke-width="2"/><path d="M168 98h184" stroke="#AEB9C5" stroke-width="3"/>
+      <g stroke="#7FA3C8" stroke-width="4" stroke-linecap="round" fill="none"><path d="M200 130q12 16 0 32M260 130q12 16 0 32M320 130q12 16 0 32"/></g>
+      <rect x="120" y="210" width="200" height="60" rx="10" fill="#20364F"/><rect x="132" y="186" width="70" height="40" rx="8" fill="#3A5573"/><rect x="238" y="186" width="70" height="40" rx="8" fill="#3A5573"/>
+      <rect x="380" y="150" width="70" height="120" rx="4" fill="#C9A66B"/><circle cx="415" cy="140" r="22" fill="#4E7A4A"/>
+    </svg>
+    <div>
+      <h2 id="hvac-h">HVAC that runs on sunshine</h2>
+      <p class="intro">Cooling is the biggest part of most summer bills. Pair a high-efficiency system with solar and your AC runs on power you make yourself.</p>
+      <ul class="ticks">
+        <li>Heat pump and central AC replacement</li>
+        <li>2-ton, 2-head solar-ready mini-split, equipment from $2,500 (installation quoted separately)</li>
+        <li>Sized together with your solar, so one proposal covers both</li>
+      </ul>
+      <a class="btn sun" style="margin-top:24px" href="#quote">Quote my HVAC</a>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="node" aria-labelledby="node-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="node-h">The AI Node: <span class="g">get paid to host compute.</span></h2>
+      <p class="intro">Through the Vendor&reg; Compute Node program on Powur's platform, you host a small computer at home that sells computing power to AI and research companies. Powur describes a monthly base payment plus a network bonus when one is earned. Payments and terms are set by Vendor's contract, not by Premium Solar, and we show you the current contract before you decide.</p>
+      <ul class="ticks">
+        <li>$0 down; Vendor owns and maintains the node</li>
+        <li>30-year contract: ask us what happens if you sell your home</li>
+        <li>It uses some of your solar power, so we size your system to cover it</li>
+      </ul>
+      <a class="btn sun" style="margin-top:24px" href="#quote">Ask about the AI Node</a>
+    </div>
+    <svg viewBox="0 0 520 340" role="img" aria-label="Illustration of solar panels powering an AI compute node that sends credits to household bills">
+      <rect width="520" height="340" fill="#20364F"/>
+      <g transform="translate(40 40)"><rect width="130" height="90" rx="4" fill="#14304F" stroke="#C7D0DA" stroke-width="3"/><path d="M0 30h130M0 60h130M43 0v90M86 0v90" stroke="#6E93BA"/></g>
+      <path d="M170 85 H230" stroke="#F2B705" stroke-width="4" stroke-dasharray="8 6"/>
+      <g transform="translate(230 40)"><rect width="110" height="110" rx="10" fill="#16263A" stroke="#3A5573" stroke-width="2"/><g fill="#F2B705"><rect x="18" y="18" width="22" height="22" rx="3"/><rect x="44" y="18" width="22" height="22" rx="3" opacity=".6"/><rect x="70" y="18" width="22" height="22" rx="3" opacity=".35"/><rect x="18" y="44" width="22" height="22" rx="3" opacity=".6"/><rect x="44" y="44" width="22" height="22" rx="3"/><rect x="70" y="44" width="22" height="22" rx="3" opacity=".6"/></g><path d="M18 86h74" stroke="#3A5573" stroke-width="4"/></g>
+      <path d="M285 150 V200" stroke="#F2B705" stroke-width="4" stroke-dasharray="8 6"/>
+      <g font-family="Barlow,system-ui,sans-serif" font-size="15" font-weight="700" fill="#16263A">
+        <rect x="60" y="210" width="120" height="44" rx="6" fill="#FAFBFC"/><text x="120" y="237" text-anchor="middle">Electric</text>
+        <rect x="200" y="210" width="120" height="44" rx="6" fill="#FAFBFC"/><text x="260" y="237" text-anchor="middle">Internet</text>
+        <rect x="340" y="210" width="120" height="44" rx="6" fill="#FAFBFC"/><text x="400" y="237" text-anchor="middle">Phone</text>
+      </g>
+      <path d="M120 200 H400" stroke="#F2B705" stroke-width="4"/>
+      <path d="M120 200V210M260 200V210M400 200V210" stroke="#F2B705" stroke-width="4"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+.pay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+@media (max-width:900px){.pay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.pay{grid-template-columns:1fr}}
+.pay div{padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pay p{margin-top:8px;color:var(--muted);font-size:.97rem}
+.states{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.states li{border:1px solid var(--grid);padding:8px 14px;border-radius:6px;font-weight:600}
+</style>
+<section id="pay" aria-labelledby="pay-h" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 id="pay-h">Four ways to pay</h2>
+    <p class="intro">The 25D homeowner tax credit doesn't apply to systems paid for after December 31, 2025, so many homeowners now look at a lease or PPA. Ask a tax professional about your situation. Your proposal compares every option side by side.</p>
+    <div class="pay">
+      <div><h3>Lease</h3><p>$0 down. A set monthly payment, maintenance included. Some leases rise each year.</p></div>
+      <div><h3>PPA</h3><p>$0 down. Pay only for the power your panels make.</p></div>
+      <div><h3>Loan</h3><p>Own the system and pay it off over up to 25 years.</p></div>
+      <div><h3>Cash</h3><p>Usually the lowest total cost over the life of the system.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" aria-labelledby="where-h">
+  <div class="wrap">
+    <h2 id="where-h">Installed by licensed local partners</h2>
+    <p class="intro">We sell through Powur's national network of vetted local installers, plus Axia by Qcells in its service areas. Some of the states we serve:</p>
+    <ul class="states"><li>Arizona</li><li>California</li><li>Colorado</li><li>Connecticut</li><li>Florida</li><li>Texas</li><li>Hawaii</li><li>Puerto Rico</li></ul>
+    <p class="intro" style="font-size:.9rem">Don't see your state? Send your bill and we'll check coverage for your address.</p>
+  </div>
+</section>
+
+<style>
+.quote .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px}
+@media (max-width:900px){.quote .wrap{grid-template-columns:1fr}}
+.qf{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.qf label{font-weight:600;font-size:.95rem;display:grid;gap:6px}
+.qf input,.qf select{font:inherit;font-size:16px;padding:12px 13px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--ink);min-height:48px}
+.file{border:2px dashed var(--grid);border-radius:8px;padding:16px;background:var(--card)}
+.consent{font-weight:400!important;font-size:.85rem!important;color:var(--muted);display:flex!important;gap:10px;align-items:flex-start}
+.consent input{min-height:0!important;width:20px;height:20px;margin-top:2px}
+.quote ul{margin-top:20px;padding-left:20px;color:var(--muted)}.quote li{margin-top:8px}
+#sent{display:none;padding:16px;border-radius:8px;background:var(--mist);font-weight:600}
+footer{background:#070B14;border-top:1px solid var(--line);color:var(--silver);padding:36px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:var(--noon)}
+</style>
+<section class="quote" id="quote" aria-labelledby="quote-h">
+  <div class="wrap">
+    <div>
+      <h2 id="quote-h">Get your exact proposal</h2>
+      <p class="intro">Takes 2 minutes. We text you to confirm, and your proposal arrives within 24 hours.</p>
+      <ul><li>Your real bill next to a solar payment</li><li>Panels laid out on your actual roof</li><li>Battery, HVAC and AI Node options</li><li>$25 gift card for homeowners after a completed quote, one per household</li></ul>
+    </div>
+    <form class="qf" id="qf" action="https://formsubmit.co/jthimstreet@gmail.com" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="New Premium Solar proposal request">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="design" id="designField"><input type="hidden" name="zip" id="zipField">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="row">
+        <label>Do you own your home?<select name="homeowner" required><option value="">Choose one</option><option>Yes</option><option>No</option></select></label>
+        <label>Interested in<select name="interest"><option>Solar and battery</option><option>HVAC</option><option>AI Node</option><option>All of it</option></select></label>
+      </div>
+      <label class="file">Photo of your electric bill<input type="file" name="attachment" accept="image/*,.pdf"></label>
+      <div class="row"><label>Full name<input name="name" autocomplete="name" required></label><label>Mobile number<input name="phone" type="tel" autocomplete="tel" required></label></div>
+      <div class="row"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Street address (optional)<input name="address" autocomplete="street-address"></label></div>
+      <label class="consent"><input type="checkbox" name="consent" value="yes">Text me about my quote. By checking this box, I agree to receive calls and texts from Premium Solar at the number above, including autodialed or AI-assisted messages. Consent is not required to buy. Msg and data rates may apply; message frequency varies. Reply STOP to opt out or HELP for help. See our privacy policy below.</label>
+      <p class="hint" style="color:var(--muted);font-size:.85rem">We text once to confirm. A real person calls only if you ask. No door visits.</p>
+      <button class="btn sun" type="submit">Send my request</button>
+      <p id="sent" role="status">This is a preview, so nothing was sent. On premium.solar this form emails your request.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div>Premium Solar is a brand of Airco Solar. Call or text <a href="tel:+18333423750">(833) 342-3750</a> or email <a href="mailto:info@airco.solar">info@airco.solar</a></div>
+  <div>Systems sold through Powur PBC and installed by licensed local partners, including Axia by Qcells. Product names are trademarks of their owners; no endorsement implied.</div>
+  <details style="flex-basis:100%"><summary style="cursor:pointer">Privacy policy</summary><p style="margin-top:8px;max-width:75ch">We use the information you send (name, contact details, address, bill photo and roof design) only to prepare your solar, HVAC or AI Node proposal and to contact you about it. We share it only with the installer, financing and program partners needed to prepare your proposal. We never sell it. Ask us to delete your information any time at info@airco.solar or (833) 342-3750. California residents have rights under the CCPA, including to know, delete and opt out of sale; we do not sell personal information.</p></details>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const W=0.41; // kW per Qcells panel (410 W, typical)
+const leaseRate={south:0.179,flat:0.189,westeast:0.199}; // $ per kWh
+const dirFactor={south:1,flat:0.9,westeast:0.85};
+const PPW=3.0, APR=0.0799, YEARS=25, BATT=10000, AC=2500, ESC=0.03;
+const pmt=(P,apr,n)=>{const r=apr/12;return P*r/(1-Math.pow(1+r,-n))};
+let tx=0,ty=0,count=0;
+const zipState=z=>{const n=+z.slice(0,3);if(n>=850&&n<=865)return'Arizona';if(n>=900&&n<=961)return'California';if(n>=800&&n<=816)return'Colorado';if(n>=60&&n<=69)return'Connecticut';if(n>=320&&n<=349)return'Florida';if(n>=967&&n<=968)return'Hawaii';if(n>=6&&n<=9)return'Puerto Rico';if((n>=750&&n<=799)||n===885)return'Texas';return'Other'};
+let rateTouched=false;$('rate').addEventListener('input',()=>{rateTouched=true});
+function setState(name){const o=[...$('state').options].find(x=>x.text===name);if(o){$('state').value=o.value;$('state').selectedIndex=o.index;if(!rateTouched)$('rate').value=o.dataset.r}}
+$('state').addEventListener('change',()=>{if(!rateTouched)$('rate').value=$('state').selectedOptions[0].dataset.r;calc()});
+
+function layout(n){
+  const g=$('arr'),pw=34,ph=56,gap=4,cols=Math.min(n,14);let s='';
+  const rows=Math.ceil(n/cols);
+  const x0=400-(cols*(pw+gap))/2, y0=240-(rows*(ph+gap))/2;
+  for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols);
+    s+=`<rect x="${(x0+c*(pw+gap)).toFixed(1)}" y="${(y0+r*(ph+gap)).toFixed(1)}" width="${pw}" height="${ph}" rx="2" fill="url(#pcell)" stroke="#C7D0DA" stroke-width="1.5"/>`;}
+  g.innerHTML=s;place();
+}
+function place(){
+  const k=$('scl').value/100;$('arr').setAttribute('transform',`translate(${tx+400*(1-k)} ${ty+240*(1-k)}) scale(${k}) rotate(${$('rot').value} 400 240)`);}
+
+function calc(){
+  const bill=Math.max(0,+$('bill').value||0), rate=Math.max(0.05,+$('rate').value||0.16);
+  const yld=+$('state').value, dir=$('dir').value, batt=$('batt').checked, ac=$('ac').checked;
+  const kwh=bill*12/rate;
+  const n=Math.max(4,Math.ceil(kwh/(yld*dirFactor[dir])/W));
+  const kw=n*W, prod=kw*yld*dirFactor[dir];
+  const off=Math.min(100,Math.round(prod/kwh*100));
+  const lease=prod/12*leaseRate[dir]+(batt?pmt(BATT,APR,YEARS*12):0)+(ac?pmt(AC,APR,YEARS*12):0);
+  const loan=pmt(kw*1000*PPW+(batt?BATT:0)+(ac?AC:0),APR,YEARS*12);
+  let util=0;for(let y=0;y<YEARS;y++)util+=bill*12*Math.pow(1+ESC,y);
+  $('fKw').textContent=kw.toFixed(2)+' kW';$('fPan').textContent=n;$('fKwh').textContent=Math.round(prod).toLocaleString('en-US');$('fOff').textContent=off+'%';
+  const mx=Math.max(bill,lease,loan,1);
+  $('bU').style.width=(bill/mx*100)+'%';$('bL').style.width=(lease/mx*100)+'%';$('bN').style.width=(loan/mx*100)+'%';
+  const y10=bill*Math.pow(1+ESC,9);const mx2=Math.max(mx,y10);
+  $('bU').style.width=(bill/mx2*100)+'%';$('bL').style.width=(lease/mx2*100)+'%';$('bN').style.width=(loan/mx2*100)+'%';$('bY').style.width=(y10/mx2*100)+'%';$('vY').textContent=money(y10)+'/mo';
+  const best=Math.min(lease,loan),save=bill-best;
+  $('verdict').textContent=save>5?`Estimated savings: about ${money(save)} a month in year one, growing as utility rates rise.`:`At this rate, solar may not lower your bill on day one. Send us your real bill and we'll check every option, including ones that rise more slowly than the utility.`;
+  $('vU').textContent=money(bill)+'/mo';$('vL').textContent=money(lease)+'/mo';$('vN').textContent=money(loan)+'/mo';
+  $('fine').textContent=`Sample estimate, not a quote. At ${Math.round(ESC*100)}% yearly rate increases, you'd pay the utility about ${money(util)} over 25 years. Lease figured at ${(leaseRate[dir]*100).toFixed(1)}¢ per kWh for a ${dir==='westeast'?'west or east':dir} roof; loan at $${PPW.toFixed(2)} per watt and ${(APR*100).toFixed(2)}% for 25 years${batt?', battery figured at $10,000':''}${ac?', mini-split at $2,500':''}. Your bill may include fixed utility charges solar doesn't remove. Your proposal uses your real bill, roof and current programs.`;
+  $('designField').value=`${n} panels, ${kw.toFixed(2)} kW, ${Math.round(prod)} kWh/yr, ${dir} roof, battery: ${batt?'yes':'no'}, mini-split: ${ac?'yes':'no'}, bill ${money(bill)}`;
+  if(n!==count){count=n;layout(n);}
+}
+['bill','rate','state','dir','batt','ac'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('rot').addEventListener('input',place);$('scl').addEventListener('input',place);
+
+// drag the array
+const svg=$('roof');let drag=null;
+const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+$('arr').addEventListener('pointerdown',e=>{const p=pt(e);drag={x:p.x-tx,y:p.y-ty};$('arr').setPointerCapture(e.pointerId);$('arr').style.cursor='grabbing'});
+$('arr').addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);tx=p.x-drag.x;ty=p.y-drag.y;place()});
+const end=()=>{drag=null;$('arr').style.cursor='grab'};
+$('arr').addEventListener('pointerup',end);$('arr').addEventListener('pointercancel',end);
+
+// roof photo
+$('roofimg').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{$('photo').setAttribute('href',r.result);$('photo').style.display='';$('bg').style.display='none'};r.readAsDataURL(f)});
+
+// preview-safe form
+if(/claude|claudeusercontent/.test(location.hostname)){$('qf').addEventListener('submit',e=>{e.preventDefault();$('sent').style.display='block'})}
+
+$('zipform').addEventListener('submit',()=>{const z=$('zip').value.replace(/\D/g,'');$('zipField').value=z;if(z.length===5){setState(zipState(z));calc()}document.getElementById('design').scrollIntoView({behavior:'smooth'})});
+$('arr').addEventListener('keydown',e=>{const d={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(!d)return;e.preventDefault();tx+=d[0];ty+=d[1];place()});
+$('rate').value=$('state').selectedOptions[0].dataset.r;
+calc();
+}
+</script>
+</body>
+</html>
