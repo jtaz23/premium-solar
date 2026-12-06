@@ -137,6 +137,9 @@ nav .btn{min-height:40px;padding:8px 16px;color:#fff}
 .rooftools input[type=range]{accent-color:var(--sun);width:120px}
 .upl{position:relative;overflow:hidden;color:var(--noon);border:1.5px solid var(--grid);border-radius:6px;padding:8px 12px;cursor:pointer}
 .upl input{position:absolute;inset:0;opacity:0;cursor:pointer}.upl:focus-within{outline:3px solid var(--b2)}
+.addr{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}.addr input{flex:1 1 260px;font:inherit;font-size:16px;padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-height:50px}
+#roofMsg{font-size:.9rem;color:var(--muted);margin:-4px 0 12px}
+.sms{color:var(--noon);text-decoration:none;border:1.5px solid var(--grid);border-radius:6px;padding:8px 12px}
 .result{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .result h3{background:linear-gradient(90deg,var(--b1),#1d3f8a);color:var(--noon);padding:16px 22px;font-size:1.05rem}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -156,7 +159,7 @@ nav .btn{min-height:40px;padding:8px 16px;color:#fff}
 <section class="designer" id="design" aria-labelledby="design-h">
   <div class="wrap">
     <h2 id="design-h">Design your system on your own roof</h2>
-    <p class="intro">Enter your bill and we size the system and lay the panels out. Upload a photo or satellite screenshot of your roof, then drag the panels into place.</p>
+    <p class="intro">Enter your bill and home address. We pull up a satellite view of your roof, size the system and lay the panels on it. Drag the panels to fine-tune.</p>
     <div class="dz">
       <form class="panel" id="calc" onsubmit="return false">
         <label>Average monthly electric bill ($) <input id="bill" type="number" inputmode="decimal" min="30" max="2000" value="200"><span class="hint">Use your 12-month average, not just a summer bill.</span></label>
@@ -169,6 +172,8 @@ nav .btn{min-height:40px;padding:8px 16px;color:#fff}
         <label class="check"><input id="ac" type="checkbox"> Add 2-ton solar-ready mini-split (from $2,500, equipment)</label>
       </form>
       <div>
+        <form class="addr" id="addrform" onsubmit="return false"><input id="addr" autocomplete="street-address" placeholder="Enter your home address" aria-label="Home address"><button class="btn sun" type="submit">Show my roof</button></form>
+        <p id="roofMsg" role="status">Sample roof shown. Enter your address to see your own.</p>
         <div class="roofbox">
           <svg id="roof" viewBox="0 0 800 480" role="img" aria-label="Your roof with the proposed solar panels laid out">
             <defs><pattern id="pcell" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#14304F"/><path d="M0 0H8M0 0V8" stroke="#6E93BA" stroke-width=".6"/></pattern></defs>
@@ -177,14 +182,15 @@ nav .btn{min-height:40px;padding:8px 16px;color:#fff}
               <path d="M90 70 H710 V410 H90Z" fill="#8C5A3C"/><path d="M90 240 H710" stroke="#6E4630" stroke-width="6"/>
               <path d="M90 70 H710 V410 H90Z" fill="none" stroke="#6E4630" stroke-width="6"/>
             </g>
-            <image id="photo" x="0" y="0" width="800" height="480" preserveAspectRatio="xMidYMid slice" href="" style="display:none"/>
+            <g id="sat"></g>
+            <text id="attr" x="792" y="472" text-anchor="end" font-size="11" fill="#fff" opacity=".8" style="display:none">Imagery: Esri, Maxar, Earthstar Geographics</text>
             <g id="arr" style="cursor:grab" tabindex="0" role="group" aria-label="Solar panel layout. Use arrow keys to move."></g>
           </svg>
           <div class="rooftools">
-            <label class="upl">Upload roof photo<input id="roofimg" type="file" accept="image/*" aria-label="Upload a photo of your roof"></label>
+            <label class="upl" for="billFile">Upload electric bill</label><a class="sms" href="sms:+18333423750?body=Here%20is%20my%20electric%20bill%20for%20a%20solar%20quote">Text it to (833) 342-3750</a>
             <label>Rotate <input id="rot" type="range" min="-60" max="60" value="0"></label>
             <label>Size <input id="scl" type="range" min="40" max="180" value="100"></label>
-            <span>Drag the panels, or use the arrow keys after tapping them.</span>
+            <span id="billNote">Drag the panels, or use the arrow keys after tapping them.</span>
           </div>
         </div>
       </div>
@@ -398,7 +404,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <label>Do you own your home?<select name="homeowner" required><option value="">Choose one</option><option>Yes</option><option>No</option></select></label>
         <label>Interested in<select name="interest"><option>Solar and battery</option><option>HVAC</option><option>AI Node</option><option>All of it</option></select></label>
       </div>
-      <label class="file">Photo of your electric bill<input type="file" name="attachment" accept="image/*,.pdf"></label>
+      <label class="file">Photo of your electric bill<input type="file" id="billFile" name="attachment" accept="image/*,.pdf"></label>
       <div class="row"><label>Full name<input name="name" autocomplete="name" required></label><label>Mobile number<input name="phone" type="tel" autocomplete="tel" required></label></div>
       <div class="row"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Street address (optional)<input name="address" autocomplete="street-address"></label></div>
       <label class="consent"><input type="checkbox" name="consent" value="yes">Text me about my quote. By checking this box, I agree to receive calls and texts from Premium Solar at the number above, including autodialed or AI-assisted messages. Consent is not required to buy. Msg and data rates may apply; message frequency varies. Reply STOP to opt out or HELP for help. See our privacy policy below.</label>
@@ -425,18 +431,18 @@ const leaseRate={south:0.179,flat:0.189,westeast:0.199}; // $ per kWh
 const dirFactor={south:1,flat:0.9,westeast:0.85};
 const PPW=3.0, APR=0.0799, YEARS=25, BATT=10000, AC=2500, ESC=0.03;
 const pmt=(P,apr,n)=>{const r=apr/12;return P*r/(1-Math.pow(1+r,-n))};
-let tx=0,ty=0,count=0;
+let tx=0,ty=0,count=0,PW=34,PH=56;
 const zipState=z=>{const n=+z.slice(0,3);if(n>=850&&n<=865)return'Arizona';if(n>=900&&n<=961)return'California';if(n>=800&&n<=816)return'Colorado';if(n>=60&&n<=69)return'Connecticut';if(n>=320&&n<=349)return'Florida';if(n>=967&&n<=968)return'Hawaii';if(n>=6&&n<=9)return'Puerto Rico';if((n>=750&&n<=799)||n===885)return'Texas';return'Other'};
 let rateTouched=false;$('rate').addEventListener('input',()=>{rateTouched=true});
 function setState(name){const o=[...$('state').options].find(x=>x.text===name);if(o){$('state').value=o.value;$('state').selectedIndex=o.index;if(!rateTouched)$('rate').value=o.dataset.r}}
 $('state').addEventListener('change',()=>{if(!rateTouched)$('rate').value=$('state').selectedOptions[0].dataset.r;calc()});
 
 function layout(n){
-  const g=$('arr'),pw=34,ph=56,gap=4,cols=Math.min(n,14);let s='';
+  const g=$('arr'),pw=PW,ph=PH,gap=Math.max(1,PW*0.06),cols=Math.min(n,Math.max(4,Math.ceil(Math.sqrt(n*1.6))));let s='';
   const rows=Math.ceil(n/cols);
   const x0=400-(cols*(pw+gap))/2, y0=240-(rows*(ph+gap))/2;
   for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols);
-    s+=`<rect x="${(x0+c*(pw+gap)).toFixed(1)}" y="${(y0+r*(ph+gap)).toFixed(1)}" width="${pw}" height="${ph}" rx="2" fill="url(#pcell)" stroke="#C7D0DA" stroke-width="1.5"/>`;}
+    s+=`<rect x="${(x0+c*(pw+gap)).toFixed(1)}" y="${(y0+r*(ph+gap)).toFixed(1)}" width="${pw}" height="${ph}" rx="2" fill="url(#pcell)" stroke="#C7D0DA" stroke-width="1"/>`;}
   g.innerHTML=s;place();
 }
 function place(){
@@ -475,9 +481,32 @@ $('arr').addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);tx=p.x
 const end=()=>{drag=null;$('arr').style.cursor='grab'};
 $('arr').addEventListener('pointerup',end);$('arr').addEventListener('pointercancel',end);
 
-// roof photo
-$('roofimg').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
-  const r=new FileReader();r.onload=()=>{$('photo').setAttribute('href',r.result);$('photo').style.display='';$('bg').style.display='none'};r.readAsDataURL(f)});
+// electric bill upload: attaches to the quote form, which emails it
+$('billFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+  $('billNote').textContent='Bill attached: '+f.name+'. Add your name and phone below, then tap Send my request to email it to us.';
+  document.getElementById('quote').scrollIntoView({behavior:'smooth'})});
+
+// satellite roof from address
+const Z=19,S=3;
+function tileXY(lat,lon){const n=2**Z,r=lat*Math.PI/180;return{x:(lon+180)/360*n,y:(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n}}
+async function findRoof(){
+  const q=$('addr').value.trim();if(!q){$('roofMsg').textContent='Type your street address, city and state.';return}
+  $('roofMsg').textContent='Finding your roof...';
+  try{
+    const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q='+encodeURIComponent(q));
+    const j=await r.json();if(!j.length){$('roofMsg').textContent="We couldn't find that address. Try adding the city and zip.";return}
+    const lat=+j[0].lat,lon=+j[0].lon,t=tileXY(lat,lon),fx=Math.floor(t.x),fy=Math.floor(t.y);let h='';
+    for(let dx=-2;dx<=2;dx++)for(let dy=-1;dy<=1;dy++){const X=fx+dx,Y=fy+dy;
+      h+='<image href="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+Z+'/'+Y+'/'+X+'" x="'+(400+(X-t.x)*256*S).toFixed(1)+'" y="'+(240+(Y-t.y)*256*S).toFixed(1)+'" width="'+256*S+'" height="'+256*S+'"/>'}
+    $('sat').innerHTML=h;$('bg').style.display='none';$('attr').style.display='';
+    const mpp=156543.03392*Math.cos(lat*Math.PI/180)/2**Z/S; // meters per drawn unit
+    PW=1.13/mpp;PH=1.72/mpp;tx=0;ty=0;count=0;calc();
+    $('roofMsg').textContent='Your roof at '+j[0].display_name.split(',').slice(0,3).join(',')+'. Panels are drawn to real size; drag them onto the best roof face.';
+    $('zipField').value=$('zipField').value||(q.match(/\b\d{5}\b/)||[''])[0];
+    const a=document.querySelector('#qf input[name="address"]');if(a&&!a.value)a.value=q;
+  }catch(e){$('roofMsg').textContent='Roof lookup works on premium.solar. This preview blocks outside maps.'}
+}
+$('addrform').addEventListener('submit',findRoof);
 
 // preview-safe form
 if(/claude|claudeusercontent/.test(location.hostname)){$('qf').addEventListener('submit',e=>{e.preventDefault();$('sent').style.display='block'})}
